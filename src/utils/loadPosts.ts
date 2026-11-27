@@ -23,10 +23,10 @@ export function getAllPosts(): Post[] {
       let content = raw;
 
       if (match) {
-        const frontmatter = match;
-        content = match;
+        const frontmatter = match[1];
+        content = match[2];
 
-        frontmatter.split(/\r?\n/).forEach((line) => {
+        frontmatter.split(/\r?\n/).forEach((line: string) => {
           const [key, ...rest] = line.split(':');
           if (key && rest.length) {
             meta[key.trim()] = rest.join(':').trim();
